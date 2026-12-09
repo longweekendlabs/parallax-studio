@@ -67,7 +67,7 @@ Projects save as `.parlx`, a JSON file holding layer order, transforms, motion s
 
 ## Download
 
-Windows, Linux x86_64 and macOS Apple Silicon builds are on the [releases page](https://github.com/longweekendlabs/parallax-studio/releases/latest), and laid out by platform on the [project page](https://longweekendlabs.github.io/parallax-studio/). The Windows installer is per-user, so it never asks for administrator rights. macOS 12 or newer.
+Windows, Linux x86_64 and macOS Apple Silicon builds are on the [releases page](https://github.com/longweekendlabs/parallax-studio/releases/latest), and laid out by platform on the [app page](https://longweekendlabs.app/apps/parallax-studio/). The Windows installer is per-user, so it never asks for administrator rights. macOS 12 or newer.
 
 ## Feedback
 

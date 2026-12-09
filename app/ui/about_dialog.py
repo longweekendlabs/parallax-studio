@@ -90,8 +90,8 @@ class AboutDialog(QDialog):
         layout.addWidget(body)
 
         links = QLabel(
-            '<a href="https://longweekendlabs.github.io/parallax-studio/">'
-            'longweekendlabs.github.io/parallax-studio</a><br>'
+            '<a href="https://longweekendlabs.app/apps/parallax-studio/">'
+            'longweekendlabs.app/apps/parallax-studio</a><br>'
             '<a href="https://github.com/longweekendlabs/parallax-studio">'
             'github.com/longweekendlabs/parallax-studio</a>'
         )
