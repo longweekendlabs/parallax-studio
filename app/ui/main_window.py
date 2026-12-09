@@ -47,6 +47,7 @@ from app.core.layer import Layer, is_supported_image, load_layer
 from app.core.project import ProjectSerializer
 from app.ui.canvas import CanvasPanel
 from app.ui.about_dialog import AboutDialog
+from app.ui import lwl_support
 from app.ui.controls import BrushSettings, ControlsPanel, MotionSettings
 from app.ui.help_dialog import QuickHelpDialog
 from app.ui.layer_panel import LayerPanel
@@ -473,6 +474,9 @@ class MainWindow(QMainWindow):
             """
         )
         self.setStatusBar(status_bar)
+        lwl_support.configure(__app_name__, C_ACCENT)
+        self.support_heart = lwl_support.SupportHeart(self._show_about_dialog, self)
+        status_bar.addPermanentWidget(self.support_heart)
 
         self.canvas.imageFilesDropped.connect(self._handle_dropped_images)
         self.canvas.unsupportedFilesDropped.connect(self._handle_unsupported_drop)

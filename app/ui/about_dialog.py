@@ -5,13 +5,14 @@ from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QPushButton,
 from app.version import __app_name__, __copyright__, __org_name__, __version__
 from app.ui.theme import C_ACCENT, C_BORDER, C_PANEL_BG, C_TEXT_MAIN, C_TEXT_SECONDARY, C_WINDOW_BG
 from app.utils.resources import resource_path
+from app.ui import lwl_support
 
 
 class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(f"About {__app_name__}")
-        self.setFixedWidth(430)
+        self.setFixedWidth(460)
         self.setModal(True)
         self._build()
 
@@ -46,14 +47,15 @@ class AboutDialog(QDialog):
         logo_path = resource_path("assets", "icons", "long-weekend-labs-logo.png")
         if logo_path.exists():
             logo = QLabel()
-            logo.setPixmap(
-                QPixmap(str(logo_path)).scaled(
-                    112,
-                    112,
-                    Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
+            ratio = self.devicePixelRatioF()
+            pixmap = QPixmap(str(logo_path)).scaled(
+                round(140 * ratio),
+                round(140 * ratio),
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
             )
+            pixmap.setDevicePixelRatio(ratio)
+            logo.setPixmap(pixmap)
             logo.setAlignment(Qt.AlignmentFlag.AlignHCenter)
             layout.addWidget(logo)
 
@@ -63,6 +65,7 @@ class AboutDialog(QDialog):
         font.setBold(True)
         name.setFont(font)
         name.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        name.setStyleSheet(f"color: {C_TEXT_MAIN}; font-size: 22px; font-weight: 700;")
         layout.addWidget(name)
 
         version = QLabel(f"Version {__version__}")
@@ -72,7 +75,7 @@ class AboutDialog(QDialog):
 
         org = QLabel(f"{__org_name__}\n{__copyright__}")
         org.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        org.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 11px;")
+        org.setStyleSheet(f"color: {C_TEXT_MAIN}; font-size: 12px;")
         layout.addWidget(org)
 
         line = QFrame()
@@ -86,18 +89,18 @@ class AboutDialog(QDialog):
         )
         body.setWordWrap(True)
         body.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        body.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 12px;")
+        body.setStyleSheet(f"color: {C_TEXT_MAIN}; font-size: 12px;")
         layout.addWidget(body)
 
         links = QLabel(
-            '<a href="https://longweekendlabs.app/apps/parallax-studio/">'
+            f'<a style="color: {C_ACCENT};" href="https://longweekendlabs.app/apps/parallax-studio/">'
             'longweekendlabs.app/apps/parallax-studio</a><br>'
-            '<a href="https://github.com/longweekendlabs/parallax-studio">'
+            f'<a style="color: {C_ACCENT};" href="https://github.com/longweekendlabs/parallax-studio">'
             'github.com/longweekendlabs/parallax-studio</a>'
         )
         links.setOpenExternalLinks(True)
         links.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        links.setStyleSheet(f"color: {C_ACCENT}; font-size: 11px;")
+        links.setStyleSheet(f"color: {C_ACCENT}; font-size: 12px;")
         layout.addWidget(links)
 
         stack = QLabel("Built with Python, PySide6, NumPy, OpenCV, imageio, and Pillow.")
@@ -105,6 +108,8 @@ class AboutDialog(QDialog):
         stack.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         stack.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 11px;")
         layout.addWidget(stack)
+
+        layout.addWidget(lwl_support.SupportBox(self))
 
         close = QPushButton("Close")
         close.setFixedWidth(100)
