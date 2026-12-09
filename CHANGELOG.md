@@ -4,6 +4,8 @@ All notable changes to Parallax Studio. Newest first.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-09
+
 ### Added
 - A Support section in About: the app stays free, and a Buy me a coffee button opens GitHub Sponsors. After two weeks of days you actually used the app, a small Support heart appears in the status bar for a week, at most every three months; "I already did" or "Don't remind me" stops it for good. Nothing is sent anywhere.
 
